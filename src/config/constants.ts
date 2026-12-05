@@ -6,11 +6,16 @@ if (!configuredApiBaseUrl) {
 
 export const API_CONFIG = {
   baseUrl: configuredApiBaseUrl.replace(/\/$/, ''),
+  timeoutMs: 10_000,
   endpoints: {
     accountRegistration: '/api/v1/accounts',
     login: '/api/v1/auth/login',
+    refresh: '/api/v1/auth/refresh',
+    logout: '/api/v1/auth/logout',
   },
 } as const
+
+export const SESSION_REFRESH_LEAD_MS = 30_000
 
 export const APP_ROUTES = {
   auth: '/',

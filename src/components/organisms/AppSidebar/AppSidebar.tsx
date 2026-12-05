@@ -1,8 +1,5 @@
 import { useEffect, useRef } from 'react'
 import type { KeyboardEvent, MouseEvent } from 'react'
-import { APP_ROUTES } from '../../../config/constants'
-import { clearTemporarySession } from '../../../services/sessionService'
-import { navigateTo } from '../../../utils/navigation'
 import { AppMark } from '../../atoms/AppMark/AppMark'
 import { Icon } from '../../atoms/Icon/Icon'
 import { NavItem } from '../../molecules/NavItem/NavItem'
@@ -22,9 +19,10 @@ interface AppSidebarProps {
   expanded: boolean
   onClose: () => void
   onOpen: () => void
+  onLogout: () => Promise<void>
 }
 
-export function AppSidebar({ expanded, onClose, onOpen }: AppSidebarProps) {
+export function AppSidebar({ expanded, onClose, onOpen, onLogout }: AppSidebarProps) {
   const sidebarRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -37,11 +35,6 @@ export function AppSidebar({ expanded, onClose, onOpen }: AppSidebarProps) {
     document.addEventListener('pointerdown', handleOutsidePointer)
     return () => document.removeEventListener('pointerdown', handleOutsidePointer)
   }, [expanded, onClose])
-
-  const handleExit = () => {
-    clearTemporarySession()
-    navigateTo(APP_ROUTES.auth)
-  }
 
   const handleCollapsedClick = (event: MouseEvent<HTMLElement>) => {
     if (expanded || window.matchMedia('(max-width: 760px)').matches) return
@@ -75,8 +68,8 @@ export function AppSidebar({ expanded, onClose, onOpen }: AppSidebarProps) {
 
       <div className="app-sidebar__bottom">
         <NavItem href="#notificaciones" icon="bell" label="Notificaciones" notification expanded={expanded} />
-        <button className="app-sidebar__logout" type="button" aria-label="Salir de la vista temporal" title={expanded ? undefined : 'Salir'} onClick={handleExit}>
-          <Icon name="logout" size={20} /><span>Salir</span>
+        <button className="app-sidebar__logout" type="button" aria-label="Cerrar sesión" title={expanded ? undefined : 'Cerrar sesión'} onClick={onLogout}>
+          <Icon name="logout" size={20} /><span>Cerrar sesión</span>
         </button>
       </div>
     </aside>

@@ -15,3 +15,5 @@ export interface LoginResponse {
   email: string
   status: string
 }
+
+export type RefreshResponse = Pick<LoginResponse, 'accessToken' | 'refreshToken' | 'tokenType' | 'expiresIn' | 'sessionId'>
