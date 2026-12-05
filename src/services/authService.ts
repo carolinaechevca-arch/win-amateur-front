@@ -2,8 +2,6 @@ import { API_CONFIG } from '../config/constants'
 import type { LoginRequest, LoginResponse, RefreshResponse } from '../types/auth'
 import { requestApi, requestJson } from './apiClient'
 
-export { ApiError as AuthenticationError } from './apiClient'
-
 export function login(payload: LoginRequest) {
   return requestJson<LoginResponse>(API_CONFIG.endpoints.login, { body: payload })
 }

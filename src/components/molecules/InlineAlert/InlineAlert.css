@@ -16,6 +16,16 @@
   border-color: #e9899f;
 }
 
+.inline-alert--info { color: #236f98; background: #f1faff; border-color: #68b7dc; box-shadow: 0 10px 24px rgba(35,111,152,.1); }
+.inline-alert--success { color: #278b70; background: #f1fcf8; border-color: #62bea4; box-shadow: 0 10px 24px rgba(39,139,112,.1); }
+.inline-alert--warning { color: #b76a19; background: #fff9ef; border-color: #e9a550; box-shadow: 0 10px 24px rgba(183,106,25,.1); }
+.inline-alert--info .inline-alert__status { background: #3498c5; }
+.inline-alert--success .inline-alert__status { background: #43a78c; }
+.inline-alert--warning .inline-alert__status { background: #dc8b31; }
+.inline-alert--info .inline-alert__dismiss { color: #236f98; }
+.inline-alert--success .inline-alert__dismiss { color: #278b70; }
+.inline-alert--warning .inline-alert__dismiss { color: #b76a19; }
+
 .inline-alert__status {
   display: grid;
   width: 1.55rem;
