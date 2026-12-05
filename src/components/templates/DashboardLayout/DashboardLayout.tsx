@@ -12,5 +12,13 @@ export function DashboardLayout({ children, session, onLogout }: DashboardLayout
   const closeSidebar = useCallback(() => setIsSidebarExpanded(false), [])
   const openSidebar = useCallback(() => setIsSidebarExpanded(true), [])
 
-  return <div className={`dashboard-layout ${isSidebarExpanded ? 'dashboard-layout--sidebar-expanded' : ''}`}><AppSidebar expanded={isSidebarExpanded} onClose={closeSidebar} onOpen={openSidebar} onLogout={onLogout} /><div className="dashboard-layout__content"><AppHeader session={session} /><main>{children}</main></div></div>
+  return (
+    <div className={`dashboard-layout ${isSidebarExpanded ? 'dashboard-layout--sidebar-expanded' : ''}`}>
+      <AppSidebar expanded={isSidebarExpanded} onClose={closeSidebar} onOpen={openSidebar} />
+      <div className="dashboard-layout__content">
+        <AppHeader session={session} onLogout={onLogout} />
+        <main>{children}</main>
+      </div>
+    </div>
+  )
 }

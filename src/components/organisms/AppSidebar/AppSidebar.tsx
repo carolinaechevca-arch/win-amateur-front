@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { KeyboardEvent, MouseEvent } from 'react'
 import { AppMark } from '../../atoms/AppMark/AppMark'
-import { Icon } from '../../atoms/Icon/Icon'
 import { NavItem } from '../../molecules/NavItem/NavItem'
 import './AppSidebar.css'
 
@@ -19,10 +18,9 @@ interface AppSidebarProps {
   expanded: boolean
   onClose: () => void
   onOpen: () => void
-  onLogout: () => Promise<void>
 }
 
-export function AppSidebar({ expanded, onClose, onOpen, onLogout }: AppSidebarProps) {
+export function AppSidebar({ expanded, onClose, onOpen }: AppSidebarProps) {
   const sidebarRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -68,9 +66,6 @@ export function AppSidebar({ expanded, onClose, onOpen, onLogout }: AppSidebarPr
 
       <div className="app-sidebar__bottom">
         <NavItem href="#notificaciones" icon="bell" label="Notificaciones" notification expanded={expanded} />
-        <button className="app-sidebar__logout" type="button" aria-label="Cerrar sesión" title={expanded ? undefined : 'Cerrar sesión'} onClick={onLogout}>
-          <Icon name="logout" size={20} /><span>Cerrar sesión</span>
-        </button>
       </div>
     </aside>
   )
