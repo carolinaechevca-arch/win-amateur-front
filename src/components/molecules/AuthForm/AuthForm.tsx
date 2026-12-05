@@ -15,6 +15,7 @@ import './AuthForm.css'
 interface AuthFormProps {
   mode: 'sign-in' | 'sign-up'
   isActive: boolean
+  onLogin: () => void
 }
 
 function optionalValue(formData: FormData, name: string) {
@@ -68,7 +69,7 @@ function validateForm(form: HTMLFormElement) {
   }, {})
 }
 
-export function AuthForm({ mode, isActive }: AuthFormProps) {
+export function AuthForm({ mode, isActive, onLogin }: AuthFormProps) {
   const isSignUp = mode === 'sign-up'
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -123,18 +124,12 @@ export function AuthForm({ mode, isActive }: AuthFormProps) {
           ? previousSession
           : { ...derivedProfile, email: response.email }
 
-        saveAuthenticatedSession(response)
         saveTemporarySession(profile)
-        console.info('Sesión iniciada correctamente.', {
-          email: response.email,
-          sessionId: response.sessionId,
-          status: response.status,
-        })
+        saveAuthenticatedSession(response)
         form.reset()
-        navigateTo(APP_ROUTES.dashboard)
+        onLogin()
       } catch (error) {
         setSubmitError(loginErrorMessage(error))
-        console.error('No fue posible iniciar sesión.', error)
       } finally {
         setIsSubmitting(false)
       }

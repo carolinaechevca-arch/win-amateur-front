@@ -1,39 +1,20 @@
 import { API_CONFIG } from '../config/constants'
-import type { ApiErrorResponse } from '../types/account'
-import type { LoginRequest, LoginResponse } from '../types/auth'
+import type { LoginRequest, LoginResponse, RefreshResponse } from '../types/auth'
+import { requestApi, requestJson } from './apiClient'
 
-export class AuthenticationError extends Error {
-  readonly code: string
-  readonly fields: Record<string, string>
-  readonly status: number
+export { ApiError as AuthenticationError } from './apiClient'
 
-  constructor(error: ApiErrorResponse, status: number) {
-    super(error.message)
-    this.name = 'AuthenticationError'
-    this.code = error.code
-    this.fields = error.fields ?? {}
-    this.status = status
-  }
+export function login(payload: LoginRequest) {
+  return requestJson<LoginResponse>(API_CONFIG.endpoints.login, { body: payload })
 }
 
-export async function login(payload: LoginRequest): Promise<LoginResponse> {
-  const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.login}`, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
+export async function refreshSession(refreshToken: string) {
+  const response = await requestJson<{ data: RefreshResponse }>(API_CONFIG.endpoints.refresh, {
+    body: { refreshToken },
   })
+  return response.data
+}
 
-  if (!response.ok) {
-    const fallback: ApiErrorResponse = {
-      code: 'AUTHENTICATION_FAILED',
-      message: 'No fue posible iniciar sesión.',
-    }
-    const error = await response.json().catch(() => fallback) as ApiErrorResponse
-    throw new AuthenticationError({ ...fallback, ...error }, response.status)
-  }
-
-  return response.json() as Promise<LoginResponse>
+export async function logout(accessToken: string) {
+  await requestApi(API_CONFIG.endpoints.logout, { method: 'POST', accessToken })
 }

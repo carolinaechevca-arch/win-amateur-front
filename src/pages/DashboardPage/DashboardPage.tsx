@@ -15,7 +15,7 @@ const publicTournaments = [
   { name: 'Torneo Relámpago', city: 'Cali', teams: 8, code: 'RELAMPAGO-C71DE48F20' },
 ]
 
-export function DashboardPage() {
+export function DashboardPage({ onLogout }: { onLogout: () => Promise<void> }) {
   const session = getTemporarySession() ?? fallbackSession
 
   const handleCodeSearch = (event: FormEvent<HTMLFormElement>) => {
@@ -25,7 +25,7 @@ export function DashboardPage() {
   }
 
   return (
-    <DashboardLayout session={session}>
+    <DashboardLayout session={session} onLogout={onLogout}>
       <div className="dashboard-page" id="inicio">
         <header className="home-welcome">
           <span>Tu comunidad deportiva</span>

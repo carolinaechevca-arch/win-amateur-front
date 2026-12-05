@@ -89,3 +89,27 @@
     padding: 0.5rem;
   }
 }
+.auth-page__notice,
+.auth-page__status {
+  position: relative;
+  width: min(100%, 32rem);
+  z-index: 1;
+}
+
+.auth-page__notice {
+  width: min(100%, 96rem);
+}
+
+.auth-page__status {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.5rem, 5vw, 2.75rem);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.auth-page__status h1,
+.auth-page__status p {
+  margin: 0;
+}
