@@ -1,0 +1,36 @@
+.activation-page {
+  gap: 1.4rem;
+}
+
+.activation-page__intro {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.activation-page__intro h1 {
+  font-size: clamp(1.85rem, 6vw, 2.55rem);
+  line-height: 1.12;
+}
+
+.activation-page__intro p {
+  color: var(--color-ink-600);
+  line-height: 1.5;
+}
+
+.activation-page__form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.activation-page__cancel {
+  justify-self: center;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-600);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+}

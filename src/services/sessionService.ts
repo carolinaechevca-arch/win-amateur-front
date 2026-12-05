@@ -34,7 +34,7 @@ export function getAuthenticatedSession(): AuthenticatedSession | null {
   if (typeof stored.accessToken !== 'string' || !stored.accessToken
     || typeof stored.refreshToken !== 'string' || !stored.refreshToken
     || typeof stored.sessionId !== 'string' || !stored.sessionId
-    || typeof stored.email !== 'string' || !Number.isFinite(stored.expiresIn)) {
+    || typeof stored.email !== 'string' || !Number.isFinite(stored.expiresIn) || stored.expiresIn <= 0) {
     sessionStorage.removeItem(STORAGE_KEYS.authenticatedSession)
     return null
   }
@@ -58,7 +58,7 @@ export function refreshAuthenticatedSession(session: AuthenticatedSession) {
     })
     .catch((error: unknown) => {
       if (error instanceof ApiError && error.status === 401
-        && getAuthenticatedSession()?.refreshToken === session.refreshToken) clearTemporarySession()
+        && getAuthenticatedSession()?.refreshToken === session.refreshToken) clearTemporarySession('expired')
       throw error
     })
     .finally(() => {
@@ -108,9 +108,9 @@ export function getTemporarySession() {
   return getStored<TemporarySession>(STORAGE_KEYS.temporarySession)
 }
 
-export function clearTemporarySession() {
+export function clearTemporarySession(reason?: 'expired') {
   sessionStorage.removeItem(STORAGE_KEYS.authenticatedSession)
   sessionStorage.removeItem(STORAGE_KEYS.deviceId)
   sessionStorage.removeItem(STORAGE_KEYS.temporarySession)
-  window.dispatchEvent(new Event(SESSION_EVENT))
+  window.dispatchEvent(new CustomEvent(SESSION_EVENT, { detail: reason }))
 }

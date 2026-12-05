@@ -3,13 +3,17 @@ export interface AccountRegistrationRequest {
   middleName: string | null
   firstSurname: string
   secondSurname: string | null
-  documentCountry: string
   documentType: string
   documentNumber: string
   birthDate: string | null
   email: string
   username: string
   password: string
+}
+
+export interface DocumentTypeResponse {
+  code: string
+  name: string
 }
 
 export interface AccountRegistrationResponse {

@@ -77,17 +77,21 @@
   height: 2.65rem;
 }
 
-.auth-form__forgot {
+.auth-form__activate {
   display: block;
   width: fit-content;
   margin: 1rem 0 1.25rem auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   color: var(--color-primary-600);
   font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
 }
 
-.auth-form__forgot:hover {
+.auth-form__activate:hover {
   text-decoration: underline;
 }
 
@@ -105,6 +109,26 @@
   color: var(--color-ink-600);
   font-size: 0.68rem;
   line-height: 1.45;
+}
+
+.auth-form__catalog-retry {
+  align-self: end;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-600);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.auth-form__catalog-retry:focus-visible,
+.auth-form__activate:focus-visible {
+  border-radius: 0.25rem;
+  outline: 3px solid color-mix(in srgb, var(--color-primary-600) 28%, transparent);
+  outline-offset: 0.2rem;
 }
 
 @media (max-width: 1100px) {

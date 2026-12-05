@@ -1,16 +1,25 @@
 import { Icon } from '../../atoms/Icon/Icon'
+import type { IconName } from '../../atoms/Icon/Icon'
 import './InlineAlert.css'
 
 interface InlineAlertProps {
   message: string
   onDismiss?: () => void
+  variant?: 'error' | 'info' | 'success' | 'warning'
 }
 
-export function InlineAlert({ message, onDismiss }: InlineAlertProps) {
+const variantIcons: Record<NonNullable<InlineAlertProps['variant']>, IconName> = {
+  error: 'x',
+  info: 'compass',
+  success: 'check',
+  warning: 'bell',
+}
+
+export function InlineAlert({ message, onDismiss, variant = 'error' }: InlineAlertProps) {
   return (
-    <div className="inline-alert inline-alert--error" role="alert">
+    <div className={`inline-alert inline-alert--${variant}`} role={variant === 'error' ? 'alert' : 'status'}>
       <span className="inline-alert__status" aria-hidden="true">
-        <Icon name="x" size={14} />
+        <Icon name={variantIcons[variant]} size={14} />
       </span>
       <span className="inline-alert__message">{message}</span>
       {onDismiss && (
