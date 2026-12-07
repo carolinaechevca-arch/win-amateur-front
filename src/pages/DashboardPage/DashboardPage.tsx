@@ -5,6 +5,7 @@ import { TournamentCard } from '../../components/molecules/TournamentCard/Tourna
 import { DashboardLayout } from '../../components/templates/DashboardLayout/DashboardLayout'
 import { getTemporarySession } from '../../services/sessionService'
 import type { TemporarySession } from '../../types/session'
+import { APP_ROUTES } from '../../config/constants'
 import './DashboardPage.css'
 
 const fallbackSession: TemporarySession = { firstName: 'Jugador', email: '', username: 'usuario' }
@@ -15,7 +16,7 @@ const publicTournaments = [
   { name: 'Torneo Relámpago', city: 'Cali', teams: 8, code: 'RELAMPAGO-C71DE48F20' },
 ]
 
-export function DashboardPage() {
+export function DashboardPage({ onLogout }: { onLogout: () => Promise<void> }) {
   const session = getTemporarySession() ?? fallbackSession
 
   const handleCodeSearch = (event: FormEvent<HTMLFormElement>) => {
@@ -25,7 +26,7 @@ export function DashboardPage() {
   }
 
   return (
-    <DashboardLayout session={session}>
+    <DashboardLayout session={session} onLogout={onLogout}>
       <div className="dashboard-page" id="inicio">
         <header className="home-welcome">
           <span>Tu comunidad deportiva</span>
@@ -35,7 +36,7 @@ export function DashboardPage() {
 
         <section className="home-paths" aria-label="Formas de comenzar">
           <HomeActionCard icon="users" title="Sigue torneos" description="Busca competencias públicas, guárdalas como favoritas y recibe avisos sobre fechas, sedes y resultados." action="Explorar torneos" href="#torneos-publicos" />
-          <HomeActionCard icon="trophy" title="Crea tu torneo" description="Serás el administrador: define reglas, equipos y calendario de tu competencia, de principio a fin." action="Crear mi torneo" href="#crear-torneo" featured />
+          <HomeActionCard icon="trophy" title="Crea tu torneo" description="Serás el administrador: define reglas, equipos y calendario de tu competencia, de principio a fin." action="Crear mi torneo" href={APP_ROUTES.tournamentCreate} featured />
         </section>
 
         <section className="tournament-lookup" aria-labelledby="tournament-code-title">

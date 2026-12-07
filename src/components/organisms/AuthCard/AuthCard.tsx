@@ -4,16 +4,22 @@ import { Button } from '../../atoms/Button/Button'
 import { AuthForm } from '../../molecules/AuthForm/AuthForm'
 import './AuthCard.css'
 
-export function AuthCard() {
+interface AuthCardProps {
+  initialEmail: string
+  onLogin: () => void
+  onActivation: (email: string, sentAtRegistration: boolean) => void
+}
+
+export function AuthCard({ initialEmail, onLogin, onActivation }: AuthCardProps) {
   const [isSignUp, setIsSignUp] = useState(false)
 
   return (
     <div className={`auth-card ${isSignUp ? 'auth-card--sign-up' : ''}`}>
-      <AuthForm mode="sign-in" isActive={!isSignUp} />
-      <AuthForm mode="sign-up" isActive={isSignUp} />
+      <AuthForm mode="sign-in" isActive={!isSignUp} onLogin={onLogin} onActivation={onActivation} initialEmail={initialEmail} />
+      <AuthForm mode="sign-up" isActive={isSignUp} onLogin={onLogin} onActivation={onActivation} />
 
       <aside className="auth-card__panel" aria-live="polite">
-        <div className="auth-card__panel-content auth-card__panel-content--signup">
+        <div className="auth-card__panel-content auth-card__panel-content--signup" inert={isSignUp} aria-hidden={isSignUp}>
           <Brand inverse />
           <div>
             <span>¿Primera vez aquí?</span>
@@ -23,7 +29,7 @@ export function AuthCard() {
           </div>
         </div>
 
-        <div className="auth-card__panel-content auth-card__panel-content--signin">
+        <div className="auth-card__panel-content auth-card__panel-content--signin" inert={!isSignUp} aria-hidden={!isSignUp}>
           <Brand inverse />
           <div>
             <span>¿Ya eres parte?</span>
