@@ -1,0 +1,13 @@
+.toggle-card { display: grid; grid-template-columns: minmax(0,1fr) auto; min-height: 5.2rem; align-items: center; gap: 1rem; padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--color-border); border-radius: 1.25rem; cursor: pointer; transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.toggle-card:hover { border-color: rgba(110,86,219,.28); transform: translateY(-1px); }
+.toggle-card--checked { background: var(--color-primary-100); border-color: rgba(110,86,219,.3); box-shadow: 0 10px 24px rgba(68,56,168,.08); }
+.toggle-card input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle-card__copy { display: grid; gap: .3rem; }
+.toggle-card__copy strong { color: var(--color-ink-900); font-size: .8rem; }
+.toggle-card__copy small { color: var(--color-ink-500); font-size: .67rem; line-height: 1.4; }
+.toggle-card__switch { position: relative; width: 2.65rem; height: 1.55rem; background: #d9d6e4; border-radius: 999px; transition: background 180ms ease; }
+.toggle-card__switch i { position: absolute; top: .2rem; left: .2rem; width: 1.15rem; height: 1.15rem; background: #fff; border-radius: 50%; box-shadow: 0 2px 6px rgba(37,29,78,.18); transition: transform 180ms ease; }
+.toggle-card--checked .toggle-card__switch { background: linear-gradient(135deg,var(--color-primary-500),var(--color-primary-700)); }
+.toggle-card--checked .toggle-card__switch i { transform: translateX(1.1rem); }
+.toggle-card--disabled { cursor: default; opacity: .75; }
+.toggle-card:has(input:focus-visible) { outline: 3px solid rgba(110,86,219,.25); outline-offset: 2px; }

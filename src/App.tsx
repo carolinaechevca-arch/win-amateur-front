@@ -6,6 +6,7 @@ import { useSessionRenewal } from './hooks/useSessionRenewal'
 import { ActivationPage } from './pages/ActivationPage/ActivationPage'
 import { AuthPage } from './pages/AuthPage/AuthPage'
 import type { AuthNotice } from './pages/AuthPage/AuthPage'
+import { CreateTournamentPage } from './pages/CreateTournamentPage/CreateTournamentPage'
 import { DashboardPage } from './pages/DashboardPage/DashboardPage'
 import { SESSION_EVENT, closeAuthenticatedSession, getAuthenticatedSession } from './services/sessionService'
 import { NAVIGATION_EVENT, navigateTo } from './utils/navigation'
@@ -23,6 +24,7 @@ function App() {
   const [activation, setActivation] = useState({ email: '', sentAtRegistration: false })
   const isPrivate = pathname === APP_ROUTES.dashboard || pathname.startsWith(`${APP_ROUTES.dashboard}/`)
   const isActivating = pathname === APP_ROUTES.activation
+  const isCreatingTournament = pathname === APP_ROUTES.tournamentCreate
   const renewal = useSessionRenewal(isPrivate ? session : null)
 
   useEffect(() => {
@@ -46,13 +48,15 @@ function App() {
 
   useEffect(() => {
     document.title = isActivating ? 'Verifica tu correo | Win Amateur'
-      : isPrivate && session ? 'Inicio | Win Amateur' : 'Acceso | Win Amateur'
+      : isPrivate && session
+        ? `${isCreatingTournament ? 'Crear torneo' : 'Inicio'} | Win Amateur`
+        : 'Acceso | Win Amateur'
 
     if (isPrivate && !session) {
       returnTo.current = pathname
       navigateTo(APP_ROUTES.auth, { replace: true })
     }
-  }, [isActivating, isPrivate, pathname, session])
+  }, [isActivating, isCreatingTournament, isPrivate, pathname, session])
 
   const handleLogin = () => {
     setNotice(null)
@@ -76,7 +80,11 @@ function App() {
   }
 
   if (isPrivate && session) {
-    if (!renewal.expired && session.accessExpiresAt > checkedAt) return <DashboardPage onLogout={handleLogout} />
+    if (!renewal.expired && session.accessExpiresAt > checkedAt) {
+      return isCreatingTournament
+        ? <CreateTournamentPage onLogout={handleLogout} />
+        : <DashboardPage onLogout={handleLogout} />
+    }
 
     return (
       <main className="auth-page">

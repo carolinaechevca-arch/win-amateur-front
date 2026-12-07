@@ -24,6 +24,7 @@ export const APP_ROUTES = {
   auth: '/',
   activation: '/activar',
   dashboard: '/app',
+  tournamentCreate: '/app/tournaments/new',
 } as const
 
 export const STORAGE_KEYS = {

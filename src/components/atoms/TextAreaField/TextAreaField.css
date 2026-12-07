@@ -1,0 +1,7 @@
+.textarea-field { display: grid; min-width: 0; gap: .45rem; }
+.textarea-field label { color: var(--color-ink-600); font-size: .78rem; font-weight: 700; }
+.textarea-field textarea { width: 100%; min-height: 6.5rem; padding: .9rem 1rem; resize: vertical; color: var(--color-ink-900); background: var(--color-surface-soft); border: 1px solid transparent; border-radius: 1.35rem; outline: none; line-height: 1.5; transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease; }
+.textarea-field textarea:focus { background: var(--color-surface); border-color: var(--color-primary-500); box-shadow: 0 0 0 4px rgba(110,86,219,.1); }
+.textarea-field--error textarea { background: color-mix(in srgb, var(--color-error) 3%, white); border-color: var(--color-error); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-error) 8%, transparent); }
+.textarea-field__error { display: flex; align-items: center; gap: .4rem; padding: .42rem .6rem; color: var(--color-error); background: color-mix(in srgb, var(--color-error) 7%, white); border-radius: .65rem; font-size: .68rem; font-weight: 700; }
+.textarea-field__error::before { display: grid; width: 1rem; height: 1rem; flex: 0 0 auto; place-items: center; color: #fff; background: var(--color-error); border-radius: 50%; content: '!'; font-size: .62rem; font-weight: 900; }
